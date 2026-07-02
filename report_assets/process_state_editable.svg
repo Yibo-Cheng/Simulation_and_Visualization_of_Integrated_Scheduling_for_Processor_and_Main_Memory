@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="300" viewBox="0 0 1500 300">
+  <defs>
+    <style>
+      .node-text {
+        font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+        font-size: 23px;
+        font-weight: 700;
+        fill: #263238;
+      }
+      .label {
+        font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+        font-size: 20px;
+        fill: #263238;
+      }
+      .small-label {
+        font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+        font-size: 18px;
+        fill: #263238;
+      }
+      .line {
+        stroke: #111827;
+        stroke-width: 3;
+        fill: none;
+      }
+      .node-border {
+        stroke: #7a7f87;
+        stroke-width: 3;
+      }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#111827"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1500" height="300" fill="#ffffff"/>
+
+  <!-- States -->
+  <ellipse cx="78" cy="178" rx="68" ry="32" fill="#cfeeda" class="node-border"/>
+  <text x="78" y="186" class="node-text" text-anchor="middle">创建</text>
+
+  <rect x="260" y="142" width="140" height="72" rx="14" ry="14" fill="#fff2bf" class="node-border"/>
+  <text x="330" y="186" class="node-text" text-anchor="middle">等待内存</text>
+
+  <rect x="548" y="142" width="140" height="72" rx="14" ry="14" fill="#cfe5fb" class="node-border"/>
+  <text x="618" y="186" class="node-text" text-anchor="middle">就绪</text>
+
+  <rect x="855" y="86" width="140" height="72" rx="14" ry="14" fill="#cbeff0" class="node-border"/>
+  <text x="925" y="130" class="node-text" text-anchor="middle">运行</text>
+
+  <ellipse cx="1177" cy="70" rx="70" ry="32" fill="#f1f2f4" class="node-border"/>
+  <text x="1177" y="78" class="node-text" text-anchor="middle">终止</text>
+
+  <ellipse cx="1420" cy="70" rx="78" ry="32" fill="#f1f2f4" class="node-border"/>
+  <text x="1420" y="78" class="node-text" text-anchor="middle">回收内存</text>
+
+  <rect x="1106" y="208" width="140" height="72" rx="14" ry="14" fill="#f6d2d5" class="node-border"/>
+  <text x="1176" y="252" class="node-text" text-anchor="middle">阻塞</text>
+
+  <!-- Main transitions -->
+  <path d="M 146 178 L 260 178" class="line" marker-end="url(#arrow)"/>
+  <text x="200" y="155" class="label" text-anchor="middle">新建进程</text>
+
+  <path d="M 400 178 L 548 178" class="line" marker-end="url(#arrow)"/>
+  <text x="474" y="155" class="label" text-anchor="middle">内存分配成功</text>
+
+  <path d="M 688 159 L 855 122" class="line" marker-end="url(#arrow)"/>
+  <text x="760" y="98" class="label" text-anchor="middle">CPU调度选中</text>
+
+  <path d="M 995 112 L 1108 78" class="line" marker-end="url(#arrow)"/>
+  <text x="1052" y="44" class="label" text-anchor="middle">进程完成</text>
+
+  <path d="M 1247 70 L 1342 70" class="line" marker-end="url(#arrow)"/>
+  <text x="1294" y="46" class="label" text-anchor="middle">释放资源</text>
+
+  <!-- Blocking transitions -->
+  <path d="M 986 150 L 1106 220" class="line" marker-end="url(#arrow)"/>
+  <text x="1038" y="172" class="small-label" text-anchor="middle">I/O请求</text>
+
+  <path d="M 1106 244 C 965 244, 804 223, 688 198" class="line" marker-end="url(#arrow)"/>
+  <text x="884" y="232" class="small-label" text-anchor="middle">I/O完成唤醒</text>
+
+  <!-- RR time slice transition -->
+  <path d="M 855 144 C 785 172, 733 190, 688 190" class="line" marker-end="url(#arrow)"/>
+  <text x="775" y="183" class="small-label" text-anchor="middle">时间片用完(RR)</text>
+</svg>

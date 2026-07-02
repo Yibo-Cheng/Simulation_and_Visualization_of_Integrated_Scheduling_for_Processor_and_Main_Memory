@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="860" viewBox="0 0 1280 860">
+<defs>
+<marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+<path d="M2,2 L10,6 L2,10 Z" fill="#314155"/>
+</marker>
+<style><![CDATA[
+text { font-family: "Songti SC","SimSun","STSong",serif; fill: #1f2937; }
+.en { font-family: "Times New Roman", serif; }
+.title { font-size: 34px; font-weight: 700; }
+.subtitle { font-size: 17px; fill: #475569; }
+.boxTitle { font-size: 22px; font-weight: 700; fill: #0f172a; }
+.boxText { font-size: 17px; fill: #334155; }
+.stateTitle { font-size: 19px; font-weight: 700; fill: #0f172a; }
+.small { font-size: 15px; fill: #475569; }
+.tiny { font-size: 13px; fill: #64748b; }
+.caption { font-size: 16px; fill: #475569; }
+.arrowText { font-size: 14px; fill: #334155; }
+.module { fill: #f8fafc; stroke: #334155; stroke-width: 2; rx: 14; }
+.core { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2.4; rx: 16; }
+.green { fill: #f0fdf4; stroke: #15803d; stroke-width: 2; rx: 14; }
+.amber { fill: #fffbeb; stroke: #b45309; stroke-width: 2; rx: 14; }
+.rose { fill: #fff1f2; stroke: #be123c; stroke-width: 2; rx: 14; }
+.purple { fill: #faf5ff; stroke: #7e22ce; stroke-width: 2; rx: 14; }
+.line { stroke: #314155; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+.softline { stroke: #64748b; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+.dash { stroke-dasharray: 8 6; }
+]]></style>
+</defs>
+<rect x="0" y="0" width="1280" height="860" fill="#ffffff"/>
+<text x="640.0" y="52" text-anchor="middle" class="title">处理机与主存储器综合调度模拟系统总体结构</text>
+<rect x="90" y="100" width="250" height="130" class="module"/>
+<text x="215.0" y="134" text-anchor="middle" class="boxTitle">交互入口 main.py</text>
+<text x="112" y="166" class="boxText">选择 CPU 调度算法</text>
+<text x="112" y="190" class="boxText">选择内存分配算法</text>
+<text x="112" y="214" class="boxText">运行模拟 / 比较算法</text>
+<rect x="90" y="285" width="250" height="115" class="green"/>
+<text x="215.0" y="319" text-anchor="middle" class="boxTitle">数据输入</text>
+<text x="112" y="351" class="boxText">sample_data.py 预设进程</text>
+<text x="112" y="375" class="boxText">Process 对象列表</text>
+<rect x="475" y="185" width="330" height="185" class="core"/>
+<text x="640.0" y="219" text-anchor="middle" class="boxTitle">综合模拟器 Simulator</text>
+<text x="497" y="251" class="boxText">维护系统时间与队列</text>
+<text x="497" y="275" class="boxText">协调内存分配和 CPU 调度</text>
+<text x="497" y="299" class="boxText">记录日志、快照和统计结果</text>
+<rect x="905" y="100" width="285" height="145" class="amber"/>
+<text x="1047.5" y="134" text-anchor="middle" class="boxTitle">处理机调度 Scheduler</text>
+<text x="927" y="166" class="boxText">select_process(ready_queue)</text>
+<text x="927" y="190" class="boxText">run_time_for(process)</text>
+<text x="927" y="214" class="boxText">should_requeue(process)</text>
+<rect x="905" y="315" width="285" height="165" class="purple"/>
+<text x="1047.5" y="349" text-anchor="middle" class="boxTitle">主存管理 MemoryManager</text>
+<text x="927" y="381" class="boxText">allocate(pid, size, algorithm)</text>
+<text x="927" y="405" class="boxText">free(pid)</text>
+<text x="927" y="429" class="boxText">snapshot() / utilization()</text>
+<rect x="475" y="485" width="330" height="145" class="green"/>
+<text x="640.0" y="519" text-anchor="middle" class="boxTitle">公共模型 models.py</text>
+<text x="497" y="551" class="boxText">Process / ProcessState</text>
+<text x="497" y="575" class="boxText">MemoryBlock</text>
+<text x="497" y="599" class="boxText">SimulationResult</text>
+<rect x="475" y="685" width="330" height="100" class="rose"/>
+<text x="640.0" y="719" text-anchor="middle" class="boxTitle">结果输出 utils.py / 可视化快照</text>
+<text x="497" y="751" class="boxText">进程表、运行日志、性能指标</text>
+<text x="497" y="775" class="boxText">snapshots 支持逐步播放</text>
+<path d="M340,165 L475,235" class="line"/>
+<text x="407.5" y="192.0" text-anchor="middle" class="arrowText">用户配置</text>
+<path d="M340,342 L475,285" class="line"/>
+<text x="407.5" y="305.5" text-anchor="middle" class="arrowText">进程数据</text>
+<path d="M805,235 L905,170" class="line"/>
+<text x="855.0" y="194.5" text-anchor="middle" class="arrowText">选择进程</text>
+<path d="M905,395 L805,295" class="line"/>
+<text x="855.0" y="337.0" text-anchor="middle" class="arrowText">分配/释放主存</text>
+<path d="M640,370 L640,485" class="line"/>
+<text x="640.0" y="419.5" text-anchor="middle" class="arrowText">读写 PCB</text>
+<path d="M640,630 L640,685" class="line"/>
+<text x="640.0" y="649.5" text-anchor="middle" class="arrowText">封装结果</text>
+<path d="M1048,245 L1048,285 L1048,315" class="softline dash"/>
+<text x="1048.0" y="273.6666666666667" text-anchor="middle" class="arrowText">进程完成后释放内存</text>
+<text x="640" y="820" text-anchor="middle" class="caption">核心流程：进程到达 -> 申请主存 -> 进入就绪队列 -> CPU 调度运行 -> 完成后释放主存 -> 重试等待内存进程</text>
+</svg>

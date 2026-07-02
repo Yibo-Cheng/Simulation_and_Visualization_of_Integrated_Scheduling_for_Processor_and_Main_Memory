@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="900" viewBox="0 0 1280 900">
+<defs>
+<marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+<path d="M2,2 L10,6 L2,10 Z" fill="#314155"/>
+</marker>
+<style><![CDATA[
+text { font-family: "Songti SC","SimSun","STSong",serif; fill: #1f2937; }
+.en { font-family: "Times New Roman", serif; }
+.title { font-size: 34px; font-weight: 700; }
+.subtitle { font-size: 17px; fill: #475569; }
+.boxTitle { font-size: 22px; font-weight: 700; fill: #0f172a; }
+.boxText { font-size: 17px; fill: #334155; }
+.stateTitle { font-size: 19px; font-weight: 700; fill: #0f172a; }
+.small { font-size: 15px; fill: #475569; }
+.tiny { font-size: 13px; fill: #64748b; }
+.caption { font-size: 16px; fill: #475569; }
+.arrowText { font-size: 14px; fill: #334155; }
+.module { fill: #f8fafc; stroke: #334155; stroke-width: 2; rx: 14; }
+.core { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2.4; rx: 16; }
+.green { fill: #f0fdf4; stroke: #15803d; stroke-width: 2; rx: 14; }
+.amber { fill: #fffbeb; stroke: #b45309; stroke-width: 2; rx: 14; }
+.rose { fill: #fff1f2; stroke: #be123c; stroke-width: 2; rx: 14; }
+.purple { fill: #faf5ff; stroke: #7e22ce; stroke-width: 2; rx: 14; }
+.line { stroke: #314155; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+.softline { stroke: #64748b; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+.dash { stroke-dasharray: 8 6; }
+]]></style>
+</defs>
+<rect x="0" y="0" width="1280" height="900" fill="#ffffff"/>
+<text x="640.0" y="52" text-anchor="middle" class="title">Process 类（简化 PCB）设计</text>
+<rect x="70" y="105" width="350" height="250" class="green"/>
+<text x="245.0" y="139" text-anchor="middle" class="boxTitle">输入属性</text>
+<text x="92" y="171" class="boxText">pid：进程编号</text>
+<text x="92" y="195" class="boxText">arrival_time：到达时间</text>
+<text x="92" y="219" class="boxText">service_time：服务时间</text>
+<text x="92" y="243" class="boxText">memory_required：主存需求</text>
+<text x="92" y="267" class="boxText">priority：优先级，数值越小越高</text>
+<rect x="465" y="105" width="350" height="250" class="core"/>
+<text x="640.0" y="139" text-anchor="middle" class="boxTitle">运行时状态</text>
+<text x="487" y="171" class="boxText">remaining_time：剩余运行时间</text>
+<text x="487" y="195" class="boxText">state：NEW / READY / RUNNING</text>
+<text x="487" y="219" class="boxText">memory_start：内存起始地址</text>
+<text x="487" y="243" class="boxText">start_time：首次运行时间</text>
+<text x="487" y="267" class="boxText">finish_time：完成时间</text>
+<rect x="860" y="105" width="350" height="250" class="amber"/>
+<text x="1035.0" y="139" text-anchor="middle" class="boxTitle">接口与用途</text>
+<text x="882" y="171" class="boxText">__post_init__()</text>
+<text x="882" y="195" class="boxText">clone()</text>
+<text x="882" y="219" class="boxText">供 Scheduler 选择进程</text>
+<text x="882" y="243" class="boxText">供 MemoryManager 绑定 pid</text>
+<text x="882" y="267" class="boxText">供 Simulator 统计指标</text>
+<path d="M420,230 L465,230" class="line"/>
+<text x="442.5" y="222.0" text-anchor="middle" class="arrowText">初始化</text>
+<path d="M815,230 L860,230" class="line"/>
+<text x="837.5" y="222.0" text-anchor="middle" class="arrowText">被各模块读取</text>
+<rect x="80" y="520" width="165" height="72" class="module"/>
+<text x="162.5" y="550" text-anchor="middle" class="stateTitle en">NEW</text>
+<text x="162.5" y="575" text-anchor="middle" class="small">新建</text>
+<rect x="270" y="520" width="210" height="72" class="module"/>
+<text x="375.0" y="550" text-anchor="middle" class="small en">WAITING_MEMORY</text>
+<text x="375.0" y="575" text-anchor="middle" class="small">等待内存</text>
+<rect x="530" y="520" width="165" height="72" class="module"/>
+<text x="612.5" y="550" text-anchor="middle" class="stateTitle en">READY</text>
+<text x="612.5" y="575" text-anchor="middle" class="small">就绪</text>
+<rect x="730" y="520" width="170" height="72" class="module"/>
+<text x="815.0" y="550" text-anchor="middle" class="stateTitle en">RUNNING</text>
+<text x="815.0" y="575" text-anchor="middle" class="small">运行</text>
+<rect x="940" y="455" width="165" height="72" class="module"/>
+<text x="1022.5" y="485" text-anchor="middle" class="stateTitle en">FINISHED</text>
+<text x="1022.5" y="510" text-anchor="middle" class="small">完成</text>
+<rect x="940" y="585" width="165" height="72" class="module"/>
+<text x="1022.5" y="615" text-anchor="middle" class="stateTitle en">TERMINATED</text>
+<text x="1022.5" y="640" text-anchor="middle" class="small">撤销</text>
+<path d="M245,556 L270,556" class="line"/>
+<path d="M480,556 L530,556" class="line"/>
+<path d="M695,556 L730,556" class="line"/>
+<path d="M900,530 L940,492" class="line"/>
+<path d="M900,586 L940,622" class="line"/>
+<text x="258" y="542" text-anchor="middle" class="arrowText">内存不足</text>
+<text x="505" y="542" text-anchor="middle" class="arrowText">重新分配成功</text>
+<text x="713" y="542" text-anchor="middle" class="arrowText">CPU 选中</text>
+<text x="918" y="512" text-anchor="middle" class="arrowText">运行结束</text>
+<text x="918" y="616" text-anchor="middle" class="arrowText">手动撤销</text>
+<path d="M815,592 L815,670 L612,670 L612,592" class="softline"/>
+<text x="713.5" y="623.0" text-anchor="middle" class="arrowText">RR 时间片用完</text>
+<rect x="70" y="740" width="1140" height="80" class="rose"/>
+<text x="640" y="775" text-anchor="middle" class="boxTitle">统计指标依赖</text>
+<text x="640" y="807" text-anchor="middle" class="boxText">周转时间 = finish_time - arrival_time；等待时间 = 周转时间 - service_time；内存状态由 memory_start 与 state 共同描述。</text>
+</svg>

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif; font-size: 42px; font-weight: 700; fill: #111827; }
+      .subtitle { font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif; font-size: 19px; fill: #4b5563; }
+      .section { font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif; font-size: 22px; font-weight: 700; fill: #111827; }
+      .body { font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif; font-size: 18px; fill: #1f2937; }
+      .small { font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif; font-size: 16px; fill: #4b5563; }
+      .label { font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif; font-size: 16px; fill: #475569; }
+      .code { font-family: Menlo, Consolas, "Courier New", monospace; font-size: 18px; fill: #111827; }
+      .box { fill: #f8fafc; stroke: #64748b; stroke-width: 2; rx: 12; ry: 12; }
+      .blue { fill: #eff6ff; stroke: #2563eb; }
+      .green { fill: #ecfdf5; stroke: #059669; }
+      .orange { fill: #fff7ed; stroke: #ea580c; }
+      .purple { fill: #f5f3ff; stroke: #7c3aed; }
+      .red { fill: #fff1f2; stroke: #e11d48; }
+      .yellow { fill: #fefce8; stroke: #ca8a04; }
+      .line { stroke: #475569; stroke-width: 2.4; fill: none; }
+      .thin { stroke: #cbd5e1; stroke-width: 1.6; fill: none; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="1100" fill="#ffffff"/>
+  <text x="70" y="70" class="title">主调度引擎 main loop</text>
+  <text x="70" y="104" class="subtitle">clock 驱动：进程到达与内存准入、I/O 阻塞恢复、CPU 调度、运行推进、完成释放主存</text>
+  <line x1="70" y1="132" x2="1530" y2="132" stroke="#cbd5e1" stroke-width="2"/>
+
+  <!-- initialization -->
+  <rect x="90" y="175" width="245" height="82" class="box blue"/>
+  <text x="120" y="214" class="section">初始化</text>
+  <text x="120" y="242" class="code">clock = 0</text>
+
+  <polygon points="605,175 780,216 605,257 430,216" class="box yellow"/>
+  <text x="527" y="211" class="section">还有进程</text>
+  <text x="544" y="239" class="section">没结束？</text>
+  <path d="M 335 216 L 430 216" class="line" marker-end="url(#arrow)"/>
+  <text x="354" y="197" class="label">进入循环</text>
+
+  <rect x="1295" y="176" width="205" height="82" class="box red"/>
+  <text x="1342" y="214" class="section">结束模拟</text>
+  <text x="1330" y="242" class="small">输出统计结果</text>
+  <path d="M 780 216 L 1295 216" class="line" marker-end="url(#arrow)"/>
+  <text x="1038" y="197" class="label">否</text>
+
+  <!-- main loop steps -->
+  <rect x="90" y="330" width="340" height="210" class="box green"/>
+  <text x="120" y="366" class="section">① jobs 到达与内存准入</text>
+  <text x="120" y="400" class="body">遍历 jobs 队列，检查 arrive &lt;= clock</text>
+  <text x="120" y="430" class="body">对到达进程尝试分配内存</text>
+  <text x="142" y="464" class="small">分配成功：移出 jobs，放入 ready</text>
+  <text x="142" y="492" class="small">分配失败：继续留在 jobs</text>
+  <text x="142" y="520" class="small">下一轮 clock 再尝试分配</text>
+
+  <rect x="490" y="330" width="315" height="210" class="box purple"/>
+  <text x="520" y="366" class="section">② blocked 队列推进</text>
+  <text x="520" y="402" class="body">每个阻塞进程 block_left--</text>
+  <text x="520" y="436" class="body">如果 block_left &lt;= 0：</text>
+  <text x="542" y="470" class="small">I/O 等待结束</text>
+  <text x="542" y="498" class="small">从 blocked 移出</text>
+  <text x="542" y="526" class="small">放入 ready 队列</text>
+
+  <rect x="865" y="330" width="320" height="210" class="box blue"/>
+  <text x="895" y="366" class="section">③ CPU 空闲时调度</text>
+  <text x="895" y="402" class="body">CPU 空闲且 ready 不空</text>
+  <text x="895" y="436" class="body">调用调度算法选进程</text>
+  <text x="917" y="470" class="small">FCFS / SJF / RR / Priority</text>
+  <text x="917" y="498" class="small">选中后进入 running</text>
+
+  <rect x="90" y="625" width="340" height="215" class="box orange"/>
+  <text x="120" y="662" class="section">④ running 执行 1 个单位</text>
+  <text x="120" y="696" class="body">如果当前有 running 进程：</text>
+  <text x="142" y="730" class="code">remain--</text>
+  <text x="120" y="766" class="body">本轮只推进一个时间单位</text>
+  <text x="120" y="798" class="small">方便逐 tick 观察到达、阻塞恢复和时间片</text>
+
+  <polygon points="650,604 825,690 650,776 475,690" class="box yellow"/>
+  <text x="584" y="672" class="section">运行后状态</text>
+  <text x="566" y="704" class="section">如何处理？</text>
+
+  <rect x="910" y="590" width="255" height="78" class="box green"/>
+  <text x="944" y="624" class="section">remain == 0</text>
+  <text x="948" y="651" class="small">完成进程，释放内存</text>
+
+  <rect x="910" y="700" width="255" height="78" class="box blue"/>
+  <text x="943" y="734" class="section">RR 时间片用完</text>
+  <text x="958" y="761" class="small">放回 ready 队尾</text>
+
+  <rect x="1190" y="590" width="250" height="78" class="box purple"/>
+  <text x="1236" y="624" class="section">触发 I/O</text>
+  <text x="1226" y="651" class="small">放入 blocked 队列</text>
+
+  <rect x="1190" y="700" width="250" height="78" class="box"/>
+  <text x="1242" y="734" class="section">否则</text>
+  <text x="1226" y="761" class="small">继续保持 running</text>
+
+  <rect x="640" y="905" width="260" height="82" class="box red"/>
+  <text x="705" y="944" class="section">⑤ clock++</text>
+  <text x="682" y="972" class="small">进入下一轮循环</text>
+
+  <!-- arrows -->
+  <path d="M 605 257 L 605 288 L 260 288 L 260 330" class="line" marker-end="url(#arrow)"/>
+  <text x="617" y="282" class="label">是</text>
+  <path d="M 430 435 L 490 435" class="line" marker-end="url(#arrow)"/>
+  <path d="M 805 435 L 865 435" class="line" marker-end="url(#arrow)"/>
+  <path d="M 1025 540 L 1025 565 L 260 565 L 260 625" class="line" marker-end="url(#arrow)"/>
+  <path d="M 430 732 L 475 690" class="line" marker-end="url(#arrow)"/>
+
+  <path d="M 825 690 L 910 629" class="line" marker-end="url(#arrow)"/>
+  <text x="854" y="631" class="label">完成</text>
+  <path d="M 825 690 L 910 739" class="line" marker-end="url(#arrow)"/>
+  <text x="852" y="735" class="label">RR</text>
+  <path d="M 760 630 L 1190 629" class="line" marker-end="url(#arrow)"/>
+  <text x="980" y="612" class="label">I/O</text>
+  <path d="M 760 750 L 1190 739" class="line" marker-end="url(#arrow)"/>
+  <text x="960" y="765" class="label">继续运行</text>
+
+  <path d="M 1038 668 L 1038 875 L 770 875 L 770 905" class="line" marker-end="url(#arrow)"/>
+  <path d="M 1038 778 L 1038 875" class="line"/>
+  <path d="M 1315 668 L 1315 875 L 770 875" class="line"/>
+  <path d="M 1315 778 L 1315 875" class="line"/>
+  <path d="M 770 987 L 770 1035 L 55 1035 L 55 216 L 300 216" class="line" marker-end="url(#arrow)"/>
+
+  <rect x="90" y="1012" width="1270" height="44" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" rx="8" ry="8"/>
+  <text x="118" y="1040" class="small">核心队列：jobs 保存尚未进入内存的进程；ready 保存可调度进程；blocked 保存 I/O 等待进程；running 表示当前占用 CPU 的进程。</text>
+</svg>

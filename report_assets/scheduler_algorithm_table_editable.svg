@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="560" viewBox="0 0 1500 560">
+  <defs>
+    <style>
+      .title {
+        font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+        font-size: 38px;
+        font-weight: 700;
+        fill: #111827;
+      }
+      .subtitle {
+        font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+        font-size: 18px;
+        fill: #4b5563;
+      }
+      .header {
+        font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+        font-size: 22px;
+        font-weight: 700;
+        fill: #111827;
+      }
+      .cell {
+        font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+        font-size: 20px;
+        fill: #1f2937;
+      }
+      .algo {
+        font-family: Arial, sans-serif;
+        font-size: 22px;
+        font-weight: 700;
+        fill: #111827;
+      }
+      .code {
+        font-family: Menlo, Consolas, "Courier New", monospace;
+        font-size: 14px;
+        fill: #111827;
+      }
+      .muted {
+        font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+        font-size: 16px;
+        fill: #4b5563;
+      }
+      .grid {
+        stroke: #cbd5e1;
+        stroke-width: 1.5;
+        fill: none;
+      }
+      .outer {
+        stroke: #94a3b8;
+        stroke-width: 2;
+        fill: none;
+      }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1500" height="560" fill="#ffffff"/>
+  <text x="70" y="66" class="title">CPU 调度算法选择规则</text>
+  <text x="70" y="98" class="subtitle">Scheduler 只从 ready 队列中选择进程；内存分配与释放由 Simulator 统一协调。</text>
+  <line x1="70" y1="124" x2="1430" y2="124" stroke="#cbd5e1" stroke-width="2"/>
+
+  <!-- table background -->
+  <rect x="70" y="160" width="1360" height="320" rx="10" ry="10" fill="#ffffff" class="outer"/>
+  <rect x="70" y="160" width="1360" height="62" rx="10" ry="10" fill="#e5e7eb"/>
+  <rect x="70" y="222" width="1360" height="64" fill="#f8fafc"/>
+  <rect x="70" y="350" width="1360" height="64" fill="#f8fafc"/>
+
+  <!-- grid lines -->
+  <line x1="190" y1="160" x2="190" y2="480" class="grid"/>
+  <line x1="520" y1="160" x2="520" y2="480" class="grid"/>
+  <line x1="650" y1="160" x2="650" y2="480" class="grid"/>
+  <line x1="70" y1="222" x2="1430" y2="222" class="grid"/>
+  <line x1="70" y1="286" x2="1430" y2="286" class="grid"/>
+  <line x1="70" y1="350" x2="1430" y2="350" class="grid"/>
+  <line x1="70" y1="414" x2="1430" y2="414" class="grid"/>
+
+  <!-- headers -->
+  <text x="130" y="199" class="header" text-anchor="middle">算法</text>
+  <text x="355" y="199" class="header" text-anchor="middle">选择方式</text>
+  <text x="585" y="199" class="header" text-anchor="middle">是否抢占</text>
+  <text x="1040" y="199" class="header" text-anchor="middle">实现重点</text>
+
+  <!-- FCFS -->
+  <text x="130" y="262" class="algo" text-anchor="middle">FCFS</text>
+  <text x="214" y="262" class="cell">取就绪队列队头</text>
+  <text x="585" y="262" class="cell" text-anchor="middle">否</text>
+  <text x="674" y="251" class="code">auto* p = ready.front();</text>
+  <text x="674" y="273" class="code">ready.pop_front();</text>
+
+  <!-- SJF -->
+  <text x="130" y="326" class="algo" text-anchor="middle">SJF</text>
+  <text x="214" y="326" class="cell">选择剩余运行时间最短的进程</text>
+  <text x="585" y="326" class="cell" text-anchor="middle">否</text>
+  <text x="674" y="309" class="code">if ((*it)-&gt;remain &lt; (*best)-&gt;remain)</text>
+  <text x="674" y="329" class="code">    best = it;</text>
+  <text x="674" y="347" class="code">auto* p = *best; ready.erase(best);</text>
+
+  <!-- Priority -->
+  <text x="130" y="390" class="algo" text-anchor="middle">Priority</text>
+  <text x="214" y="390" class="cell">选择优先级最高的进程</text>
+  <text x="585" y="390" class="cell" text-anchor="middle">否</text>
+  <text x="674" y="373" class="code">if ((*it)-&gt;priority &lt; (*best)-&gt;priority)</text>
+  <text x="674" y="393" class="code">    best = it;</text>
+  <text x="674" y="411" class="code">auto* p = *best; ready.erase(best);</text>
+
+  <!-- RR -->
+  <text x="130" y="454" class="algo" text-anchor="middle">RR</text>
+  <text x="214" y="454" class="cell">取队头，时间片用完放回队尾</text>
+  <text x="585" y="454" class="cell" text-anchor="middle">是</text>
+  <text x="674" y="443" class="code">return fcfs_pick(ready);</text>
+  <text x="674" y="465" class="code">ready.push_back(running);</text>
+
+  <rect x="70" y="508" width="1360" height="36" rx="8" ry="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="94" y="532" class="muted">说明：FCFS、SJF、Priority 在本设计中按非抢占式运行；RR 通过时间片轮转实现抢占式效果。</text>
+</svg>

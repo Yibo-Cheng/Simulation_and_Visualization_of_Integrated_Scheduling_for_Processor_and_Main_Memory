@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="880" viewBox="0 0 1280 880">
+<defs>
+<marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+<path d="M2,2 L10,6 L2,10 Z" fill="#314155"/>
+</marker>
+<style><![CDATA[
+text { font-family: "Songti SC","SimSun","STSong",serif; fill: #1f2937; }
+.en { font-family: "Times New Roman", serif; }
+.title { font-size: 34px; font-weight: 700; }
+.subtitle { font-size: 17px; fill: #475569; }
+.boxTitle { font-size: 22px; font-weight: 700; fill: #0f172a; }
+.boxText { font-size: 17px; fill: #334155; }
+.stateTitle { font-size: 19px; font-weight: 700; fill: #0f172a; }
+.small { font-size: 15px; fill: #475569; }
+.tiny { font-size: 13px; fill: #64748b; }
+.caption { font-size: 16px; fill: #475569; }
+.arrowText { font-size: 14px; fill: #334155; }
+.module { fill: #f8fafc; stroke: #334155; stroke-width: 2; rx: 14; }
+.core { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2.4; rx: 16; }
+.green { fill: #f0fdf4; stroke: #15803d; stroke-width: 2; rx: 14; }
+.amber { fill: #fffbeb; stroke: #b45309; stroke-width: 2; rx: 14; }
+.rose { fill: #fff1f2; stroke: #be123c; stroke-width: 2; rx: 14; }
+.purple { fill: #faf5ff; stroke: #7e22ce; stroke-width: 2; rx: 14; }
+.line { stroke: #314155; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+.softline { stroke: #64748b; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+.dash { stroke-dasharray: 8 6; }
+]]></style>
+</defs>
+<rect x="0" y="0" width="1280" height="880" fill="#ffffff"/>
+<text x="640.0" y="52" text-anchor="middle" class="title">CPU 调度模块 Scheduler 设计</text>
+<rect x="70" y="120" width="290" height="155" class="green"/>
+<text x="215.0" y="154" text-anchor="middle" class="boxTitle">输入</text>
+<text x="92" y="186" class="boxText">ready_queue：已分配主存</text>
+<text x="92" y="210" class="boxText">Process.remaining_time</text>
+<text x="92" y="234" class="boxText">Process.priority</text>
+<rect x="495" y="105" width="290" height="185" class="core"/>
+<text x="640.0" y="139" text-anchor="middle" class="boxTitle">Scheduler</text>
+<text x="517" y="171" class="boxText">algorithm：fcfs / sjf / rr / priority</text>
+<text x="517" y="195" class="boxText">time_slice：RR 时间片</text>
+<text x="517" y="219" class="boxText">只选择进程，不管理内存</text>
+<rect x="920" y="120" width="290" height="155" class="amber"/>
+<text x="1065.0" y="154" text-anchor="middle" class="boxTitle">输出给 Simulator</text>
+<text x="942" y="186" class="boxText">当前运行进程</text>
+<text x="942" y="210" class="boxText">本次运行时长</text>
+<text x="942" y="234" class="boxText">是否需要重新入队</text>
+<path d="M360,198 L495,198" class="line"/>
+<text x="427.5" y="190.0" text-anchor="middle" class="arrowText">select_process()</text>
+<path d="M785,198 L920,198" class="line"/>
+<text x="852.5" y="190.0" text-anchor="middle" class="arrowText">调度结果</text>
+<text x="640" y="350" text-anchor="middle" class="boxTitle">算法分派规则</text>
+<rect x="120" y="380" width="1040" height="64" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+<text x="200" y="420" text-anchor="middle" class="boxTitle">算法</text>
+<text x="435" y="420" text-anchor="middle" class="boxTitle">选择接口</text>
+<text x="840" y="420" text-anchor="middle" class="boxTitle">调度含义</text>
+<rect x="120" y="444" width="1040" height="64" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="200" y="484" text-anchor="middle" class="boxText en">FCFS</text>
+<text x="435" y="484" text-anchor="middle" class="boxText en">ready_queue.pop(0)</text>
+<text x="840" y="484" text-anchor="middle" class="boxText">保持进入就绪队列的先后顺序</text>
+<rect x="120" y="508" width="1040" height="64" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="200" y="548" text-anchor="middle" class="boxText en">SJF</text>
+<text x="435" y="548" text-anchor="middle" class="boxText en">min(remaining_time)</text>
+<text x="840" y="548" text-anchor="middle" class="boxText">选择剩余运行时间最短的进程</text>
+<rect x="120" y="572" width="1040" height="64" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="200" y="612" text-anchor="middle" class="boxText en">RR</text>
+<text x="435" y="612" text-anchor="middle" class="boxText en">pop(0) + time_slice</text>
+<text x="840" y="612" text-anchor="middle" class="boxText">最多运行一个时间片，未完成回队尾</text>
+<rect x="120" y="636" width="1040" height="64" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="200" y="676" text-anchor="middle" class="boxText en">Priority</text>
+<text x="435" y="676" text-anchor="middle" class="boxText en">min(priority)</text>
+<text x="840" y="676" text-anchor="middle" class="boxText">数值越小优先级越高</text>
+<rect x="120" y="695" width="1040" height="82" class="rose"/>
+<text x="640" y="730" text-anchor="middle" class="boxTitle">模块边界</text>
+<text x="640" y="762" text-anchor="middle" class="boxText">Scheduler 不创建进程、不分配或释放内存；这些动作由 Simulator 调用 MemoryManager 完成。</text>
+</svg>
